@@ -35,7 +35,7 @@ Command compulsory parameters:
 
 - `--targetedMetabo_path`: is the file that contains the measurements, in absolute path.
 - `--type_of_file`: must be `IsoCor_out_tsv`, or `VIBMEC_xlsx`, or `generic_xlsx` (only one by command)
-- the last positional parameter is the path to the basic configuration in .yml format (its content is explained in [[ 2 Input files|2-input-files ]]). 
+- the last positional parameter is the path to the basic configuration in .yml file (its content is explained in [[ 2 Input files|2-input-files ]]). 
 
 ---------
 
