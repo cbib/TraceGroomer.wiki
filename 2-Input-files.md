@@ -1,6 +1,8 @@
-### Input files
+## Input files for TraceGroomer
 
-**Compulsory files:**
+------
+
+### Compulsory files
 
 - the measurements file (tsv, or xlsx): 
   <details>
@@ -8,7 +10,7 @@
   Description
   </summary>
    The file that you obtained after correcting for the naturally occurring isotopes. Alternatively, the file corrected at the metabolomics platform.    
-    See the section [[ Input Specifics| input-specifics-and-advanced-options ]].
+    See the section [[ 3 Supported types| 3-supported-types-and-advanced-options ]].
 </details>
 
 - the **metadata** file, which describes the experimental setup. 
@@ -52,7 +54,7 @@
   </details>
 
 
-- the configuration file
+- the configuration file (for the command line version only)
 
   <details>
   <summary>
@@ -83,15 +85,18 @@
   </details>
 
 
- The user will find [[ here | how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] how to get **examples of the compulsory files**, these are downloadable from Zenodo.
+ The user will find [[ here | 1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] how to get **examples of the compulsory files**, these are downloadable from Zenodo.
 
 
+-----
 
-**Facultative files**
+### Facultative files
 
    * the amount of material by sample (tab delimited csv file)
    * a file with metabolites to exclude (tab delimited csv file)
 
 The facultative files are used through the command line, which is explained
-in [[ Advanced options|Input-specifics-and-Advanced-options#advanced-options ]] 
+in [[ Advanced options|3-Supported-types-and-Advanced-options#advanced-options ]]
+
+
 
