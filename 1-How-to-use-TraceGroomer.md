@@ -1,16 +1,43 @@
-How to use TraceGroomer
---------------------
+## How to use TraceGroomer in the command line
+
+
 The execution of TraceGroomer takes only few seconds. Below we explain how to proceed.
 
-Please read the section of [Input files](). Once your input files are ready, and that you have the following structure:
+Please prepare your files as explained the section  [[ 2 Input files|2-input-files ]]. 
+
+
+Once your input files are ready, and that you have the following structure, you must organize your files as follows:
+
 ```
-XXXXXXXXXXX
-```
-you can run with 
-```
+MyProject
+├── data
+│   ├── dataset1_data
+│   │   ├── metadata_1.csv
+│   │   └── TRACER_IsoCor_out_example.tsv
+└── groom_files
+    └── dataset1
+          ├── amount_material_weightorcells.csv
+          └── config-1-groom.yml
+
 ```
 
-If this is the first time using TraceGroomer, please run a test with our provided examples (see below)
+This structure is recommended to easily re-use the `data` folder for DIMet.
+
+The command is:
+```
+python3 -m tracegroomer --targetedMetabo_path $MEASUREMENTS \
+    --type_of_file $MY_TYPE_OF_INPUT \
+    $MY_BASIC_CONFIG
+```
+Where :
+- `MEASUREMENTS` is the file that contains the measurements, in absolute path.
+- `MY_TYPE_OF_INPUT` corresponds to one of: `IsoCor_out_tsv`, `VIBMEC_xlsx`, `generic_xlsx`
+
+We recommend to run a test with the provided examples if this is the
+first time you use TraceGroomer. Then re-use  the 
+organization and the configuration as template, and modify the command to be suitable to your data.  
+
+
 ### Running a test with the provided examples
 
 To perform a test using the examples we provide, please download
@@ -41,11 +68,11 @@ examples_TraceGroomer
 
 ```
 
-Pick the example most suited to your data:
+These examples correspond to:
 
-1. IsoCor data (tsv file)
-2. VIB MEC xlsx file
-3. or a generic type of xlsx file
+1. _example-isocor_data_: IsoCor data (tsv file)
+2. _example-vib_data_: VIB MEC xlsx file
+3. _example-sheet_data_: "generic" type of xlsx file
 
 
 ### Run the script
@@ -90,10 +117,10 @@ A total of 4 output files are generated if the absolute isotopologues are provid
 
 In this way you simply copy the entire `data/` content to the folder structure that we want to run with  [DIMet](https://github.com/cbib/DIMet) !
 
-The format of theset files is tab-delimited .csv.
+The format of these output files is tab-delimited .csv.
 
 
---------------------
+
 
  
 
