@@ -12,12 +12,12 @@ Once your input files are ready, you must organize your files in the following f
 MyProject
 ├── data
 │   ├── dataset1_data
-│   │   ├── metadata_1.csv
-│   │   └── TRACER_IsoCor_out_example.tsv
+│   │   ├── metadata_1.csv  # <- experimental setup information
+│   │   └── TRACER_IsoCor_out_example.tsv   # <- the quantification(s) file (one single file)
 └── groom_files
     └── dataset1
-          ├── amount_material_weightorcells.csv
-          └── config-1-groom.yml
+          ├── config-1-groom.yml  # <- the basic configuration in .yml
+          └── ...   #  <-  optional additional files for normalisation, etc
 
 ```
 
