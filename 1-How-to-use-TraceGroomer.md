@@ -23,7 +23,7 @@ MyProject
 
 This structure is recommended to easily re-use the `data` folder for DIMet.
 
-The command is:
+The basic command is:
 ```
 python3 -m tracegroomer --targetedMetabo_path $MY_MEASUREMENTS_FILE_PATH \
     --type_of_file $MY_TYPE_OF_INPUT \
