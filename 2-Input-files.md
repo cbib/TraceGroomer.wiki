@@ -2,27 +2,14 @@
 
 **Compulsory files:**
 
-- the measurements file (tsv, csv -tab delimited-, or xlsx)
+- the measurements file (tsv, or xlsx): 
   <details>
   <summary>
   Description
   </summary>
-  
-  The measurements file is given by a Metabolomics facility. 
-  It is the result of the correction by software such as IsoCor, El-Maven, etc. 
-  Some times the file can be further formatted in the Metabolomics facility, before
-  being delivered to the end user, which is the case of VIB MEC delivered files.
-     
-  TraceGroomer also accepts a "generic" format, see more details in ['generic' type of data](#users-having-generic-data).
-  <p>
-	  
-  </p>
-  
-   The user will find [here](#running-a-test-with-the-provided-examples) how get examples of IsoCor direct output, VIB MEC file, and generic file.
-  We provide also more details in the sections [users having VIB results as input](#users-having-vib-results), [users having IsoCor results](#users-having-isocor-results) and  ['generic' type of data](#users-having-generic-data).
-
-
-  </details>
+   The file that you obtained after correcting for the naturally occurring isotopes. Alternatively, the file corrected at the metabolomics platform.    
+    See the section [[ Input Specifics| input-specifics-and-advanced-options ]].
+</details>
 
 - the **metadata** file, which describes the experimental setup. 
 
@@ -80,30 +67,24 @@
    # coments start with #
    # -----------------------------
    
-  # absolute path to output DIRECTORY : 
+   # absolute path to output DIRECTORY : 
    groom_out_path :  ~/examples_TraceGrommer/data/example-isocor_data 
   
    metadata: metadata1   # file name, no extension. Must be in the output DIR 
-   # names of the sheets in xlsx file that exist (null otherwise) 
-   abundances : null  # total abundance
-   mean_enrichment : null  # mean enrichment
-   isotopologue_proportions : null  # isotopologue proportions
-   isotopologues : isotopologuesCorrValues  # isotopologue absolute values  
-   
+   # when using the IsoCor's output, just specify the desired names (after the colon): 
+   abundances : totalAbundances  # total abundance
+   mean_enrichment : fracContributions  # mean enrichment
+   isotopologue_proportions : isotopologueProps  # isotopologue proportions
+   isotopologues : isotopologuesCorrValues  # isotopologue absolute values
    ```  
-   
-  As shown in the example of configuration file above:
-
-  When the fields `abundances`, `mean_enrichment`, and/or `isotopologue_proportions` are set `null`,
-  the respective output file will be automatically generated (when possible from existing quantifications).
-
-   The user will find [here](#running-a-test-with-the-provided-examples) how to get examples.
-
-
-   _Note_: There exist online editors for .yml files, such as https://yamlchecker.com/, just copy-paste and edit!
+    Note: There exist online editors for .yml files, such as https://yamlchecker.com/, just copy-paste and edit!
 
   
   </details>
+
+
+ The user will find [[ here | how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] how to get **examples of the compulsory files**, these are downloadable from Zenodo.
+
 
 
 **Facultative files**
