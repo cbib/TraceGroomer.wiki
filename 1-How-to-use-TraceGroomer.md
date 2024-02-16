@@ -40,7 +40,7 @@ Command compulsory parameters:
 ---------
 
 We recommend to run a test with the provided examples if this is the
-first time you use TraceGroomer. Re-use  the folder organization and the configuration .yml as template, and modify the command to be suitable to your data.  
+first time you use TraceGroomer. Re-use  the folder organization and the configuration .yml as template, and modify the command to be suitable to your data.  See the section below.
 
 
 ### Running a test with the provided examples
