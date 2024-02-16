@@ -25,17 +25,22 @@ This structure is recommended to easily re-use the `data` folder for DIMet.
 
 The command is:
 ```
-python3 -m tracegroomer --targetedMetabo_path $MEASUREMENTS \
+python3 -m tracegroomer --targetedMetabo_path $MY_MEASUREMENTS_FILE \
     --type_of_file $MY_TYPE_OF_INPUT \
-    $MY_BASIC_CONFIG
+    $MY_BASIC_YML_CONFIG_PATH
 ```
-Where :
-- `MEASUREMENTS` is the file that contains the measurements, in absolute path.
-- `MY_TYPE_OF_INPUT` corresponds to one of: `IsoCor_out_tsv`, `VIBMEC_xlsx`, `generic_xlsx`
+
+----------
+Command compulsory parameters:
+
+- `--targetedMetabo_path`: is the file that contains the measurements, in absolute path.
+- `--type_of_file`: must be `IsoCor_out_tsv`, or `VIBMEC_xlsx`, or `generic_xlsx` (only one by command)
+- the last positional parameter is the path to the basic configuration in .yml format (content explained in [[ 2 Input files|2-input-files ]]). 
+
+---------
 
 We recommend to run a test with the provided examples if this is the
-first time you use TraceGroomer. Then re-use  the 
-organization and the configuration as template, and modify the command to be suitable to your data.  
+first time you use TraceGroomer. Re-use  the folder organization and the configuration .yml as template, and modify the command to be suitable to your data.  
 
 
 ### Running a test with the provided examples
@@ -75,9 +80,9 @@ These examples correspond to:
 3. _example-sheet_data_: "generic" type of xlsx file
 
 
-### Run the script
+#### Run the script with the provided examples
 
-_Note_ : if the working folder is not the 'home' directory, modify accordingly the absolute paths in the .yml files and in the bash commands.
+The following commands assume that the downloaded examples are in the 'home' directory. Please modify, according to your working directory, the absolute paths in the .yml files and in the bash commands.
 
 
 **For IsoCor data**:
