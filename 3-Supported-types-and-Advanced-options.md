@@ -9,9 +9,7 @@ We have some indications that can slightly differ for [users having VIB results 
  
 ### Users having IsoCor results
 
-A short explanation about what TraceGroomer performs automatically as basic formatting:
-
-A typical IsoCor results table is described in: https://isocor.readthedocs.io/en/latest/tutorials.html#output-files
+A typical IsoCor results file is described in: https://isocor.readthedocs.io/en/latest/tutorials.html#output-files
  It consists of a .tsv file which has in columns the sample, metabolite, isotopologue and all quantifications, and the rows are in piled version (the samples are repeated vertically).
  
  Our script transforms specific columns of that file into tables. As the total metabolite abundance column is not present in the input data, the total abundance per metabolite is the automatic result of the sum, per metabolite, of Isotopologues' absolute values (see `AbundanceCorrected` below). So here the correspondances:
@@ -28,7 +26,7 @@ We provide the example downloadable from Zenodo (see [[ here|1-how-to-use-traceg
  
 ### Users having VIB results
 
-In the examples, downloadable from Zenodo (see [[ here|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]]), there exist this kind of format. 
+In the examples, downloadable from Zenodo (see [[ here|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]]), this kind of format is included. 
  
 Our script performs, by default:
 - the subtraction of the means of the blanks across all metabolites' abundance for each sample.
@@ -41,7 +39,7 @@ You can modify all those options depending on your needs, they appear as 'option
 
 ### Users having generic data
 
-We have created this option for those formats that are not the other two scenarios, so your data is expectd to be in the form of a .xlsx file with sheets similar as in the provided in `example-sheet`:
+We have created this option for those formats that do not correspond to the two scenarios above, so your data is expected to be in the form of a .xlsx file with sheets similar as in the provided in _example-sheet_ present in the downloadable examples:
 
 - this .xlsx file must **NOT** contain: formulas, symbols accompanying the numeric values, nor special characters.
 - the header (first row, with the molecules IDs), and the first column (with the samples) can contain non numeric values.
@@ -67,7 +65,7 @@ they appear as 'optional arguments' in the help menu.
 
 You can:
 
-- normalize by the amount of material (number of cells, tissue weight): setting the path to the file in `--amountMaterial_path` option. The file must be like [this csv file](groomexamples/toyp2/nbcells-or-amountOfMaterial.csv), and the first column must contain the same names as in metadata 'original\_name'.
+- normalize by the amount of material (number of cells, tissue weight): setting the path to the file in `--amountMaterial_path` option. The file must be like the one given in the downloadable examples, and the first column must contain the same names as in metadata 'original\_name'.
 - normalize by an internal standard (present in your data) at choice: using the advanced option `--use_internal_standard`.
 - remove metabolites 
 - print a preview of isotopologues values
