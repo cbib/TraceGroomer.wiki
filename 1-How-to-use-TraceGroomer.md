@@ -115,7 +115,7 @@ python3 -m tracegroomer --targetedMetabo_path ~/examples_TraceGroomer/data/examp
 
 ## The output
 
-Thet files are saved in the  folder that you specified in the config `.yml` file (`groom_out_path` field).
+The output files are saved in the  folder that you specified in the config `.yml` file (`groom_out_path` field).
 The `data/[my_dataset]` location is recommended for saving the output. 
 A total of 4 output files are generated if the absolute isotopologues are provided, otherwise 3 files are generated.
 
