@@ -114,34 +114,3 @@
 The facultative files are used through the command line, which is explained
 in [[ Advanced options|Input-specifics-and-Advanced-options#advanced-options ]] 
 
-You must organize your files as follows:
-```
-MyProject
-├── data
-│   ├── dataset1_data
-│   │   ├── metadata_1.csv
-│   │   └── TRACER_IsoCor_out_example.tsv
-└── groom_files
-    └── dataset1
-              ├── amount_material_weightorcells.csv
-              └── config-1-groom.yml
-
-```
-This structure is recommended to easily re-use the `data` folder for DIMet.
-
-The command line is:
-
-```
-python3 -m tracegroomer --targetedMetabo_path $MEASUREMENTS \
-    --type_of_file $MY_TYPE_OF_INPUT \
-    $MY_BASIC_CONFIG
-```
-Where :
-- `MEASUREMENTS` is the file that contains the measurements, in absolute path.
-- `MY_TYPE_OF_INPUT` corresponds to one of: `IsoCor_out_tsv`, `VIBMEC_xlsx`, `generic_xlsx`
-
-We recommend to run a test with the provided examples if this is the
-first time you use TraceGroomer. Then re-use  the 
-organization and the configurations, and modify the command line to be suitable to your data.
-
--------------------------------------
