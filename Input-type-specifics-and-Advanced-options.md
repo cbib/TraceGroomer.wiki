@@ -54,7 +54,7 @@ _Notes_:
 - the sheets corresponding to isotopologues measurements must be named with a name containing the string "isotopol". The names of the sheets must be unambiguous.
 
 
-## Advanced options:
+## Advanced options
 
 We provide advanced options for this script, available for all the types of supported input files; check the help:
 ```
