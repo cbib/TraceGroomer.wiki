@@ -1,4 +1,4 @@
-**Supported types (of input files) and Advanced options**
+**Supported types -of input files- and Advanced options**
 
 
 ## Offered processing by type of input
@@ -16,19 +16,19 @@ A typical IsoCor results table is described in: https://isocor.readthedocs.io/en
  
  Our script transforms specific columns of that file into tables. As the total metabolite abundance column is not present in the input data, the total abundance per metabolite is the automatic result of the sum, per metabolite, of Isotopologues' absolute values (see `AbundanceCorrected` below). So here the correspondances:
 
-|column in the IsoCor file  | TraceGroomert filename |
+|column in the IsoCor file  | TraceGroomer output filename |
 |--------|-------|
 |corrected_area |IsotopologuesAbsolute |
 |isotopologue_fraction | IsotopologuesProportions|
 | mean_enrichment| MeanEnrichment|
 |- | AbundanceCorrected |
  
-We provide the example downloadable from Zenodo (see [here](#running-a-test-with-the-provided-examples))
+We provide the example downloadable from Zenodo (see [[ here|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]]).
         
  
 ### Users having VIB results
 
-As shown in the example, give the names of the sheets that are present in your excel file coherently in the .yml file. 
+In the examples, downloadable from Zenodo (see [[ here|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]]), there exist this kind of format. 
  
 Our script performs, by default:
 - the subtraction of the means of the blanks across all metabolites' abundance for each sample.
@@ -44,7 +44,6 @@ You can modify all those options depending on your needs, they appear as 'option
 We have created this option for those formats that are not the other two scenarios, so your data is expectd to be in the form of a .xlsx file with sheets similar as in the provided in `example-sheet`:
 
 - this .xlsx file must **NOT** contain: formulas, symbols accompanying the numeric values, nor special characters.
-- each sheet must correspond to one type of quantification, see _Notes_ below.
 - the header (first row, with the molecules IDs), and the first column (with the samples) can contain non numeric values.
 - the isotopologues names, in the header, must follow the convention `metaboliteID_labelX`: the substring `_label` is compulsory and is located between the metabolite name (or identifier) `metaboliteID` and the number of marked carbon atoms `X` (e.g. `glucose6phosphate_label0`).
 
@@ -54,6 +53,7 @@ _Notes_:
 - sheets corresponding to isotopologue Proportions (when available) and isotopologue Absolute values (compulsory if the proportions not available) must have isotopologues as columns and samples as rows.
 - sheets corresponding to abundance and mean enrichment  (when available) must have metabolites as columns and samples as rows.
 - the sheets corresponding to isotopologues measurements must be named with a name containing the string "isotopol". The names of the sheets must be unambiguous.
+- in a file, each sheet must correspond to one type of quantification. Multiplets of a same type of quantification are not supported. 
 
 
 ## Advanced options
