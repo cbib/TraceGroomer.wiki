@@ -45,7 +45,7 @@ first time you use TraceGroomer. Re-use  the folder organization and the configu
 
 ### Running a test with the provided examples
 
-To perform a test using the examples we provide, please download
+To perform a test using the examples we provide, please **download**
 and uncompress our examples from [Zenodo](https://zenodo.org/records/10660026). The structure of the folder is:
 
 ```
