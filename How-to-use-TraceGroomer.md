@@ -1,10 +1,16 @@
+How to use TraceGroomer
+--------------------
 The execution of TraceGroomer takes only few seconds. Below we explain how to proceed.
 
-Please read the section of Input files
+Please read the section of [Input files](). Once your input files are ready, and that you have the following structure:
+```
+XXXXXXXXXXX
+```
+you can run with 
+```
+```
 
-Once your input files are ready,
------
-
+If this is the first time using TraceGroomer, please run a test with our provided examples (see below)
 ### Running a test with the provided examples
 
 To perform a test using the examples we provide, please download
