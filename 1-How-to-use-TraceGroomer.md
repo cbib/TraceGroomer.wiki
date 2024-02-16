@@ -6,7 +6,7 @@ The execution of TraceGroomer takes only few seconds. Below we explain how to pr
 Please prepare your files as explained the section  [[ 2 Input files|2-input-files ]]. 
 
 
-Once your input files are ready, you must organize your files in the following folder structure:
+Once your input files are ready, you must organize them in the following folder structure:
 
 ```
 MyProject
