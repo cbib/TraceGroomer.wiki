@@ -4,6 +4,8 @@
 
 ### Compulsory files
 
+ The user will find [[ here | 1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] how to get **examples of the compulsory files**, these are downloadable from Zenodo.
+
 - the measurements file (tsv, or xlsx): 
   <details>
   <summary>
@@ -85,7 +87,7 @@
   </details>
 
 
- The user will find [[ here | 1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] how to get **examples of the compulsory files**, these are downloadable from Zenodo.
+
 
 
 -----
