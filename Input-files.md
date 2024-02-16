@@ -112,7 +112,7 @@
    * a file with metabolites to exclude (tab delimited csv file)
 
 The facultative files are used through the command line, which is explained
-in [Advanced options](#advanced-options)
+in [[ Advanced options|Input-specifics-and-Advanced-options#advanced-options ]] 
 
 You must organize your files as follows:
 ```
