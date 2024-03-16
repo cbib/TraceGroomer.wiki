@@ -4,7 +4,7 @@ TraceGroomer is a script that transforms your corrrected Tracer (a.k.a Labeled) 
 
 For requirements and install, please go to the [README](https://github.com/cbib/TraceGroomer?tab=readme-ov-file#tracegroomer)
 
-This Wiki is divided into the following sections:
+This documentation is divided into the following sections:
 
 [[ 1 How to use TraceGroomer|1-how-to-use-tracegroomer ]]
 
