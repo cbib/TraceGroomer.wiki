@@ -25,17 +25,15 @@ This structure is recommended to easily re-use the `data` folder for DIMet.
 
 The basic command is:
 ```
-python3 -m tracegroomer --targetedMetabo_path $MY_MEASUREMENTS_FILE_PATH \
-    --type_of_file $MY_TYPE_OF_INPUT \
-    $MY_BASIC_YML_CONFIG_PATH
+python3 -m tracegroomer -lm $MY_MEASUREMENTS_FILE_PATH -tf $MY_TYPE_OF_INPUT -cf $MY_BASIC_YML_CONFIG_PATH
 ```
 
 ----------
 Command compulsory parameters:
 
-- `--targetedMetabo_path`: is the file that contains the measurements, in absolute path.
-- `--type_of_file`: must be `IsoCor_out_tsv`, or `VIBMEC_xlsx`, or `generic_xlsx` (only one by command)
-- the last positional parameter is the path to the basic configuration in .yml file (its content is explained in [[ 2 Input files|2-input-files ]]). 
+- `-lm`: is the file that contains the_labeled metabolomics_  measurements, in absolute path.
+- `-tf`: must be one of: `IsoCor_out_tsv`, `rule_tsv` , `VIBMEC_xlsx`, or `generic_xlsx`
+- `-cf` is the path to the basic configuration .yml file (its content is explained in [[ 2 Input files|2-input-files ]]). 
 
 ---------
 
@@ -46,7 +44,7 @@ first time you use TraceGroomer. Re-use  the folder organization and the configu
 ### Running a test with the provided examples
 
 To perform a test using the examples we provide, please **download**
-and uncompress our examples from [Zenodo](https://zenodo.org/records/10660026). The structure of the folder is:
+and uncompress our examples from [Zenodo](https://zenodo.org/records/10826303). The structure of the folder is:
 
 ```
 examples_TraceGroomer
@@ -54,30 +52,39 @@ examples_TraceGroomer
 │   ├── example-isocor_data
 │   │   ├── metadata_1.csv
 │   │   └── TRACER_IsoCor_out_example.tsv
+│   ├── example-ruletsv_data
+│   │   ├── sampleMetadata_2.tsv
+│   │   ├── TRACER_dataMatrix.tsv
+│   │   └── variableMetadata.tsv
 │   ├── example-sheet_data
 │   │   ├── metadata_3.csv
 │   │   └── TRACER_generic_sheet.xlsx
 │   └── example-vib_data
-│       ├── metadata_2.csv
-│       └── TRACER_metabo_2.xlsx
+│       ├── metadata_4.csv
+│       └── TRACER_metabo_4.xlsx
 └── groom_files
     ├── example-isocor
     │   ├── amount_material_weightorcells.csv
     │   └── config-1-groom.yml
+    ├── example-ruletsv
+    │   ├── amount_material_weightorcells.csv
+    │   └── config-2-groom.yml
     ├── example-sheet
     │   └── config-3-groom.yml
     └── example-vib
-        ├── config-2-groom.yml
+        ├── config-4-groom.yml
         ├── nbcells-or-amountOfMaterial.csv
         └── reject_list.csv
+
 
 ```
 
 These examples correspond to:
 
-1. _example-isocor_data_: IsoCor data (tsv file)
-2. _example-vib_data_: VIB MEC xlsx file
+1. _example-isocor_data_: IsoCor generated .tsv file
+2. _example-ruletsv_data_: set of .tsv files following the rule of "three files", it is, sampleMetadata, variableMetadata and dataMatrix 
 3. _example-sheet_data_: "generic" type of xlsx file
+4. _example-vib_data_: VIB MEC xlsx file
 
 
 #### Run the script with the provided examples
@@ -85,33 +92,40 @@ These examples correspond to:
 The following commands assume that the downloaded examples are in the 'home' directory. Please modify, according to your working directory, the absolute paths in the .yml files and in the bash commands.
 
 
-**For IsoCor data**:
+* For IsoCor data:
 
 ```
 python3 -m tracegroomer \
-   --targetedMetabo_path ~/examples_TraceGroomer/data/example-isocor_data/TRACER_IsoCor_out_example.tsv \
-   --type_of_file IsoCor_out_tsv \
-   ~/examples_TraceGroomer/groom_files/example-isocor/config-1-groom.yml
+  -lm ~/examples_TraceGroomer/data/example-isocor_data/TRACER_IsoCor_out_example.tsv \
+  -tf IsoCor_out_tsv \
+  -cf ~/examples_TraceGroomer/groom_files/example-isocor/config-1-groom.yml
 ```
 
-or, for VIB MEC data:
+* or, for the "three files" rule:
+```
+python -m tracegroomer \
+  -lm ~/examples_TraceGroomer/data/example-ruletsv_data/TRACER_dataMatrix.tsv \
+  -tf rule_tsv \
+  -cf ~/examples_TraceGroomer/groom_files/example-ruletsv/config-2-groom.yml
+```
+
+* or, for the generic xlsx case:
 
 ```
 python3 -m tracegroomer \
-  --targetedMetabo_path ~/examples_TraceGroomer/data/example-vib_data/TRACER_metabo_2.xlsx \
-  --type_of_file VIBMEC_xlsx 
-  ~/examples_TraceGroomer/groom_files/example-vib/config-2-groom.yml
-
+  -lm ~/examples_TraceGroomer/data/example-sheet_data/TRACER_generic_sheet.xlsx \
+  -tf generic_xlsx 
+  -cf ~/examples_TraceGroomer/groom_files/example-sheet/config-3-groom.yml
 ```
 
-or, for the generic case:
+* or, for VIB MEC data:
 
 ```
-python3 -m tracegroomer --targetedMetabo_path ~/examples_TraceGroomer/data/example-sheet_data/TRACER_generic_sheet.xlsx \
-   --type_of_file generic_xlsx 
-   ~/examples_TraceGroomer/groom_files/example-sheet/config-3-groom.yml
+python3 -m tracegroomer \
+  -lm ~/examples_TraceGroomer/data/example-vib_data/TRACER_metabo_4.xlsx \
+  -tf VIBMEC_xlsx 
+  -cf ~/examples_TraceGroomer/groom_files/example-vib/config-4-groom.yml
 ```
-
 
 ## The output
 
