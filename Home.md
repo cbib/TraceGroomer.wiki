@@ -1,10 +1,10 @@
 # TraceGroomer
 
-TraceGroomer is a script that transforms your corrrected Tracer (a.k.a Labeled) Metabolomics data, into the files required by [DIMet](https://github.com/cbib/DIMet)
+TraceGroomer allows you to transform your corrected Tracer (a.k.a Labeled) Metabolomics data, into the files required by [DIMet](https://github.com/cbib/DIMet), and perform it in seconds!
 
 For requirements and install, please go to the [README](https://github.com/cbib/TraceGroomer?tab=readme-ov-file#tracegroomer)
 
-This documentation is divided into the following sections:
+This documentation assumes that you have already installed the tool, please visit the following sections:
 
 [[ 1 How to use TraceGroomer|1-how-to-use-tracegroomer ]]
 
