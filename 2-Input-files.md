@@ -12,7 +12,7 @@
   Description
   </summary>
    The file that you obtained after correcting for the naturally occurring isotopes. Alternatively, the file corrected at the metabolomics platform.    
-    See the section [[ 3 Supported types| 3-supported-types-and-advanced-options ]].
+    See the section [[ 3 Supported input formats| 3-supported-input-formats ]].
 </details>
 
 - the **metadata** file, which describes the experimental setup. 
