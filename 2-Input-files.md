@@ -54,7 +54,7 @@
      _Note_: You can create this file with any spreadsheet program such as Excel or Google Sheets or LibreOfice Calc. At the moment of saving your file you specify that the delimiter must be a `tab` ("Tab delimiter" or similar option depending of your context), see https://support.microsoft.com/en-us/office/save-a-workbook-to-text-format-txt-or-csv-3e9a9d6c-70da-4255-aa28-fcacf1f081e6. 
 
 
-  <h5>Special case of the "three files" type of input</h5>
+  <p><b>Special case of the "three files" type of input</b></p>
   In addition to the samples metadata explained above, a tab delimited .tsv 'variableMetadata' is required if the user provides a "three files" type of input.
   It must contain three compulsory columns for correct isotopologue interpretation, and these column names must be described in the .yml file (it is described in the section "the configuration file"):
 
@@ -90,7 +90,7 @@
    ```  
     Note: There exist online editors for .yml files, such as https://yamlchecker.com/, just copy-paste and edit!
 
-  <h5>Special case of config file for the "three files" input</h5>
+  <p><b>Special case of config file for the "three files" input</b></p>
   If the user provides the "three files" input type, additional parameters are required for matching the 'variableMetadata' with the 'dataMatrix':
 
   ```
