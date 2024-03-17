@@ -22,7 +22,7 @@
   Description and example
   </summary>
    
-   The metadata describing the <bf>samples</bf> is a tab delimited .csv file provided by the user,
+   The <b>metadata describing the samples</b> is a tab delimited .csv file provided by the user,
    which has to contain 6 columns named 
 <code>name_to_plot</code>, <code>timepoint</code>, 
 <code>timenum</code>, <code>condition</code>, 
@@ -54,17 +54,18 @@
      _Note_: You can create this file with any spreadsheet program such as Excel or Google Sheets or LibreOfice Calc. At the moment of saving your file you specify that the delimiter must be a `tab` ("Tab delimiter" or similar option depending of your context), see https://support.microsoft.com/en-us/office/save-a-workbook-to-text-format-txt-or-csv-3e9a9d6c-70da-4255-aa28-fcacf1f081e6. 
 
 
-<h5>Special case of the "three files" input</h5>
-  In addition to the samples metadata explained above, a tab delimited .tsv 'variableMetadata' is required for the "three files" input.
-  It must contain three compulsory columns for correct isotopologue naming (the column names must be described in the .yml file see the section "the configuration file"):
+  <h5>Special case of the "three files" type of input</h5>
+  In addition to the samples metadata explained above, a tab delimited .tsv 'variableMetadata' is required if the user provides a "three files" type of input.
+  It must contain three compulsory columns for correct isotopologue interpretation, and these column names must be described in the .yml file (it is described in the section "the configuration file"):
+
   - <code>ID</code> : isotopologue unique identifiers as in dataMatrix
   - <code>metabolite_name</code> : metabolite annotation (or the chemical formula), these entries are not unique as a same formula belongs to several isotopologues
-  - <code>isotope_numeric</code> : the number of labeled (13C or other) atoms, exclusively as <bf>integer</bf>
+  - <code>isotope_numeric</code> : the number of labeled (13C or other) atoms, exclusively as <b>integer</b> type
  
   </details>
- # column name with same isotopologue unique identifiers as in dataMatrix
-     compound: metabolite_name  # metabolite annotation column (formula is also accepted)
-     isotopologue_number : isotope_numeric  # column with the number of labeled (13C or other) atoms
+
+
+
 
 - the configuration file (for the command line version only)
 
@@ -90,7 +91,7 @@
     Note: There exist online editors for .yml files, such as https://yamlchecker.com/, just copy-paste and edit!
 
   <h5>Special case of config file for the "three files" input</h5>
-  Additional parameters are required for matching the 'variableMetadata' with the 'dataMatrix':
+  If the user provides the "three files" input type, additional parameters are required for matching the 'variableMetadata' with the 'dataMatrix':
 
   ```
    groom_out_path :  ~/examples_TraceGrommer/data/example-isocor_data   
@@ -100,7 +101,7 @@
    isotopologue_proportions : null  # do not change this
    isotopologues : isotopologueAbsolute  # desired output basename for this metric
 
-   # - additional section below -
+   # - additional section below exclusive when using "three files" input -
    variable_description : variableMetadata  # file name, no extension. Must be in the output DIRECTORY
    columns_variable_description:  # do not change this
      identifier: ID   # column name with same isotopologue unique identifiers as in dataMatrix
