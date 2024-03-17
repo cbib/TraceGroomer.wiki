@@ -133,8 +133,7 @@ The output files are saved in the  folder that you specified in the config `.yml
 The `data/[my_dataset]` location is recommended for saving the output. 
 A total of 4 output files are generated if the absolute isotopologues are provided, otherwise 3 files are generated.
 
-
-In this way you simply copy the entire `data/` content to the folder structure that we want to run with  [DIMet](https://github.com/cbib/DIMet) !
+These output `data/` files are rapidly generated so you can give them as input to [DIMet](https://github.com/cbib/DIMet) in seconds ! 
 
 The format of these output files is tab-delimited .csv.
 
