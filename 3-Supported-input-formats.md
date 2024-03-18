@@ -1,9 +1,21 @@
 ## IsoCor results
 
 A typical IsoCor result file is described in: https://isocor.readthedocs.io/en/latest/tutorials.html#output-files
- It consists of a .tsv file which has in columns the sample, metabolite, isotopologue and all quantifications, and the rows are in piled version (the samples are repeated vertically).
+ It consists of a .tsv file which has the rows are in piled version so the samples are repeated vertically. The columns of this file are:
+
+* _sample_
+* _metabolite_
+* _derivative_
+* _isotopologue_
+* _isotopic_inchi_
+* _area_
+* _corrected_area_
+* _isotopologue_fraction_
+* _residuum_
+* _mean_enrichment_
+
  
- Our script transforms specific columns of the IsoCor output file, into separate files. As the total metabolite abundance column is not present in the input file, the total abundance per metabolite is the automatic result of the sum, per metabolite, of Isotopologues' absolute values (see `AbundanceCorrected` below). So here the correspondances:
+TraceGroomer transforms specific columns of the IsoCor output file, into separate files. As the total metabolite abundance column is not present in the input file, the total abundance per metabolite is the automatic result of the sum, per metabolite, of Isotopologues' absolute values (see `AbundanceCorrected` below). So here the correspondances:
 
 |column in the IsoCor file  | TraceGroomer output filename |
 |--------|-------|
@@ -20,13 +32,12 @@ In the command line, the absolute path of this file must be provided with the `-
  
 ## The "rule" format
 
-This format obeys to specific rules detailed below. An example is provided in the downloadable [[ downloadable|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] Zenodo material.
+This format obeys to the rule that the isotopologues abundances in absolute values are always accompanied by a file that explains the variables, being the variables the isotopologues identifiers. An example is provided in the downloadable [[ downloadable|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] Zenodo material.
 
 The files must be available in tab delimited format. The names of the files are free, but require the .tsv extension:
 
-1. "dataMatrix": contains the isotopologues absolute values organized in a tabular format, having a first column with the isotopologue identifiers, whereas the sample names correspond to the rest of the column names. This means that isotopologues represent the rows, and samples represent the columns. The isotopologue identifiers must be unique.  Example of a "dataMatrix" file:
+1. "dataMatrix": contains the isotopologues absolute values organized in a tabular format, having a first column with the isotopologue identifiers, whereas the sample names constitute the header of the rest of the columns. This means that isotopologues represent the rows, and samples represent the columns. The isotopologue identifiers must be unique.  Example of a "dataMatrix" file:
 
-In the command line, the **absolute path** to this file must be provided through the `-lm` parameter.  Example of a "dataMatrix" file:
 
 | ID    | sampleA1 | sampleA2 | sampleB1 | sampleB2 |
 |-------|----------|----------|----------|----------|
@@ -38,8 +49,6 @@ In the command line, the **absolute path** to this file must be provided through
 
 2. "variableMetadata": the specifics of this file are explained in the subsection [[2 Input files > the metadata file|2-Input-files#the-metadata-file]] in the sub-subsection **Special case of the "rule" type of input**.  Example of a "variableMetadata" file:
 
-
-In the command line, the **name** of the "variableMetadata", and its **columns**, must be specified in the [[configuration file|2-Input-files#the-configuration-file-for-the-command-line-version-only]]. 
 
 | ID    | metabolite_name | isotope_numeric | 
 |-------|----------|----------|
