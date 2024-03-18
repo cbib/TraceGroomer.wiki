@@ -10,9 +10,11 @@
   <details>
   <summary>
   Description
-  </summary>
-   The file that you obtained after correcting for the naturally occurring isotopes. Alternatively, the file corrected at the metabolomics platform.    
-    See the section [[ 3 Supported input formats| 3-supported-input-formats ]].
+  </summary> <br>
+   This is the file that you obtained after correcting for the naturally occurring isotopes. Alternatively, the file corrected at the metabolomics platform.    
+   <br>
+   <br>As more than one type of input format -of the measurements- is supported, these are specified in the section [[ 3 Supported input formats| 3-supported-input-formats ]].
+
 </details>
 
 #### The **metadata** file, which describes the experimental setup. 
@@ -54,8 +56,8 @@
      _Note_: You can create this file with any spreadsheet program such as Excel or Google Sheets or LibreOfice Calc. At the moment of saving your file you specify that the delimiter must be a `tab` ("Tab delimiter" or similar option depending of your context), see https://support.microsoft.com/en-us/office/save-a-workbook-to-text-format-txt-or-csv-3e9a9d6c-70da-4255-aa28-fcacf1f081e6. 
 
 
-  <p><b>Special case of the "three files" type of input</b></p>
-  In addition to the samples metadata explained above, a tab delimited .tsv 'variableMetadata' is required if the user provides a "three files" type of input.
+  <p><b>Special case of the "rule" type of input</b></p>
+  In addition to the samples metadata explained above, a tab delimited .tsv 'variableMetadata' is required if the user provides a "rule" type of input.
   It must contain three compulsory columns for correct isotopologue interpretation, and these column names must be described in the .yml file (it is described in the section "the configuration file"):
 
   - <code>ID</code> : isotopologue unique identifiers as in dataMatrix
@@ -67,7 +69,7 @@
 
 
 
-#### the configuration file (for the command line version only)
+#### The configuration file (for the command line version only)
 
   <details>
   <summary>
@@ -88,10 +90,11 @@
    isotopologue_proportions : isotopologueProps  # isotopologue proportions
    isotopologues : isotopologuesCorrValues  # isotopologue absolute values
    ```  
-    Note: There exist online editors for .yml files, such as https://yamlchecker.com/, just copy-paste and edit!
+    
+   Note: There exist online editors for .yml files, such as https://yamlchecker.com/, just copy-paste and edit!
 
-  <p><b>Special case of config file for the "three files" input</b></p>
-  If the user provides the "three files" input type, additional parameters are required for matching the 'variableMetadata' with the 'dataMatrix':
+  <p><b>Special case of config file for the "rule" input</b></p>
+  If the user provides the "rule" input type, additional parameters are required for matching the 'variableMetadata' with the 'dataMatrix':
 
   ```
    groom_out_path :  ~/examples_TraceGrommer/data/example-isocor_data   
@@ -101,7 +104,7 @@
    isotopologue_proportions : null  # do not change this
    isotopologues : isotopologueAbsolute  # desired output basename for this metric
 
-   # - additional section below exclusive when using "three files" input -
+   # - additional section below exclusive when using "rule" input -
    variable_description : variableMetadata  # file name, no extension. Must be in the output DIRECTORY
    columns_variable_description:  # do not change this
      identifier: ID   # column name with same isotopologue unique identifiers as in dataMatrix
