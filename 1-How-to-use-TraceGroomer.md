@@ -82,7 +82,7 @@ examples_TraceGroomer
 These examples correspond to:
 
 1. _example-isocor_data_: IsoCor generated .tsv file
-2. _example-ruletsv_data_: set of .tsv files following the rule of "three files", it is, sampleMetadata, variableMetadata and dataMatrix 
+2. _example-ruletsv_data_: set of .tsv files following the rule that the dataMatrix file is always accompanied by a variableMetadata file
 3. _example-sheet_data_: "generic" type of xlsx file
 4. _example-vib_data_: VIB MEC xlsx file
 
@@ -101,7 +101,7 @@ python3 -m tracegroomer \
   -cf ~/examples_TraceGroomer/groom_files/example-isocor/config-1-groom.yml
 ```
 
-* or, for the "three files" rule:
+* or, for the "rule" case:
 ```
 python -m tracegroomer \
   -lm ~/examples_TraceGroomer/data/example-ruletsv_data/TRACER_dataMatrix.tsv \
