@@ -13,7 +13,7 @@ The combination is also possible, e.g. normalise the data by the amount of mater
  
 In addition to the basic parameters (`-lm` labeled metabolomics file, `-tf` type of file,  and `-cf` configuration file), for any of the four types of input, specific advanced parameters are offered:
 
-### Parameters related to the normalisation by a specified amount of material
+### Parameters related to the normalisation by the amount of material
 
 - `--amountMaterial_path`: _str_. Absolute path to the file having the amount of material by sample, for the normalization. This file must be a tab delimited file with exactly 2 columns with a header: the first column contains the original names of the samples, and the second column the numbers (tissue weight, number of cells, volume, etc). 
 
@@ -33,18 +33,27 @@ In addition to the basic parameters (`-lm` labeled metabolomics file, `-tf` type
 
 - `--div_isotopologues_by_amount_material`: _bool_. Apply normalization by the amount of material at the level of isotopologue absolute values. Immediately after this, and before any other computation, tracegroomer re-computes all derived (thus normalized) metrics. 
 
-  To disable the default behavior (change to False) use `--no-div_isotopologues_by_amount_material`: instead the isotopologue absolute values, only the total metabolite abundances are subjected to the normalisation. 
+  To disable the default behavior (change to False) use `--no-div_isotopologues_by_amount_material`: in this case, instead the isotopologue absolute values, only the total metabolite abundances are subjected to the normalisation. 
 
   Default: `True`
 
 
-### Parameters related to the normalisation by a specified internal standard
+**Important** 
 
--  `--use_internal_standard`: _str_. The name of the _internal standard_, which is a compound or metabolite that has been stated as reference signal. By using this parameter, the normalization by the internal standard is automatically performed. To note, this operation is exclusively applied to the total metabolite abundances.
+For safety reasons, TraceGroomer normalises in first place by the amount of material (before any other type of normalisation). When choosing to normalise the isotopologues absolute values, all the derived metrics are re-computed: thus the obtained total abundances are normalized (no need to re-normalize the total abundances, this is ensured internally).
+
+
+### Parameters related to the normalisation by an internal standard
+
+-  `--use_internal_standard`: _str_. The name of the _internal standard_, which is a compound or metabolite that has been stated as reference signal. By providing this name, the normalization by the internal standard is automatically performed. To note, this operation is exclusively applied to the total metabolite abundances.
   
     The internal standard name must be a valid string: i) the compound must exist in the input data (data that has been given by the user through the `-lm` parameter), and ii) without spaces '` `' within. One example of such a name is _Myristic_acid_d27_. By providing a valid name, the division: _total\_abundances/internal\_standard_, is automatically computed for each metabolite across all samples. 
   
-    If this parameter is left as None (simply not used), the normalisation by the internal standard is not performed. Default: `None`.
+    If this parameter is left as None (simply not used), the normalisation by the internal standard is not performed. 
+
+    Default: `None`.
+
+    **Important**: Internal standards are never normalized by the amount or material, following the recommendation of expertise platforms.
 
 
 ### Parameters related to data characteristics
@@ -56,51 +65,66 @@ In addition to the basic parameters (`-lm` labeled metabolomics file, `-tf` type
 - `--isosprop_min_admitted` _float_. Metabolites whose isotopologue proportions are less or equal to this cutoff, are removed. To disable this behavior, set to -2. Default: `-0.5`
 
 - `--fractions_stomp_values`: _bool_. Stomps fractional contributions (synonym: mean enrichment), and isotopologue proportions, 
-                       to max 1.0 and min 0.0.  
+                       to max 1.0 and min 0.0.  Default: `True`
 
 
+### Parameters of exclusive usage for VIB-MEC data holders
+
+Exclusively in the case that the user provides VIB-MEC data input, additional parameters are available. This is due to the fact that VIB data provides total abundances data obtained across the samples and also the _blanks_ or _mocks_:
+
+- `--subtract_blankavg`: from samples' abundances, subtracts the average of the _blanks_ for all metabolites across all samples. Note that the Internal Standards are not subjected to this operation, as recommended by VIB platform. To disable  this behavior (change to False) use `--no-subtract_blankavg`. Default:`True`
+
+- `--under_detection_limit_set_nan`: The Limit Of Detection, LOD, corresponds to the averaged _blanks_ abundance values, multiplied by three times the _blanks_ standard deviation. By default, any value that is strictly inferior to its corresponding LOD, is converted into NaN. For setting to False to disable this behavior, use `--no-under_detection_limit_set_nan`. Default:`True`
 ----
  
 ## Usage examples
 
 ### Normalising by the amount of material
 
-The command below:
+1. Example with defaults:
 
 ```
 -lm ~/examples_TraceGroomer/data/example-isocor_data/TRACER_IsoCor_out_example.tsv -tf IsoCor_out_tsv -cf ~/examples_TraceGroomer/groom_files/example-isocor/config-1-groom.yml \
 --amountMaterial_path ~/examples_TraceGroomer/groom_files/example-isocor/amount_material_weightorcells.csv
 ```
 
-Has set the `amountMaterial_path` which automaticqlly triggers the normalisation by the amount of material. As the other defaults are leftt (), this will perform computation at the level of isotopologues absolute values, and this in the alternative way of computation "quotient * avg".
+The `amountMaterial_path`, if is a valid file as in the code snippet above, automatically triggers the normalisation by the amount of material. 
+
+The other parameters were left with defaults (`--div_isotopologues_by_amount_material` and `--alternative_div_amount_material`).
+This means that TraceGroomer will apply, at the level of isotopologues' absolute values, the alternative way of computation as explained [above](#parameters-related-to-the-normalisation-by-the-amount-of-material), it is, "_quotient * avg_".
 
 
-The command belox:
+2. Example to return only quotients:
 
 ```
 -lm ~/examples_TraceGroomer/data/example-isocor_data/TRACER_IsoCor_out_example.tsv -tf IsoCor_out_tsv -cf ~/examples_TraceGroomer/groom_files/example-isocor/config-1-groom.yml --amountMaterial_path ~/examples_TraceGroomer/groom_files/example-isocor/amount_material_weightorcells.csv
---no-MLMLMLM
+--no-alternative_div_amount_material
+```
+In this case, the `--div_isotopologues_by_amount_material` is unchanged as in the example above (True), so isotopologues absolute values are normalised. The difference is that `--no-alternative_div_amount_material` makes the computation to return only the quotients (e.g. will return _unit_).
+
+
+3. Example to apply normalisation only to the total abundances, and return only quotients:
+
+```
+ python -m tracegroomer -lm ~/examples_TraceGroomer/data/example-vib_data/TRACER_metabo_4.xlsx -tf VIBMEC_xlsx -cf ~/examples_TraceGroomer/groom_files/example-vib/config-4-groom.yml \
+--amountMaterial_path ~/examples_TraceGroomer/groom_files/example-vib/nbcells-or-amountOfMaterial.csv \
+--no-alternative_div_amount_material \
+--no-alternative_div_amount_material
 ```
 
+
+```
  
 
 
-The recommended behavior is leaving True the ...alternative....  this means no need to invoke this parameter (default is True). 
-If you dispose of absolute values (not only proporitons) of isotopologues, it is recommended to apply the normali 
-
- For safety reasons, TraceGroomer normalises in first place by the amount of material. This is important as, when choosing to normalise from the isotopologues absolute values:
--  TraceGroomer performs by default a re-computation of all the derived metrics: thus the obtained total abundances are normalized (no need to re-normalize this, this is ensured)
-- If the normalisation by the internal standard was also chosen by the user, only the total abundances are subjected to it, coherently.
 
 
-**Important**: Internal standards are never normalized by the amount or material, obeying to the recommendation of expertise platforms.
+
+
+
 
 -----
 
-_Note_: Exclusively in the case of the VIB type of input, additional parameters are available. This is due to the fact that VIB data provides total abundances data obtained across the samples and also the _blanks_ or _mocks_:
 
-- `--subtract_blankavg`: from samples' abundances, subtracts the average of the _blanks_ for all metabolites across all samples. Note that the Internal Standards are not subjected to this operation, as recommended by VIB platform. To disable  this behavior (change to False) use `--no-subtract_blankavg`. Default:`True`
-
-- `--under_detection_limit_set_nan`: The Limit Of Detection, LOD, corresponds to the averaged _blanks_ abundance values, multiplied by three times the _blanks_ standard deviation. By default, any value that is strictly inferior to its corresponding LOD, is converted into NaN. For setting to False to disable this behavior, use `--no-under_detection_limit_set_nan`. Default:`True`
                
  
