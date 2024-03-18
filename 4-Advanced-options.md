@@ -1,15 +1,15 @@
 TraceGroomer offers the necessary options to normalise the data, and also allows to perform additional data formatting.
 
-In addition to the `-lm` (labeled metabolomics file), `tf` (type of file),  and `-cf` (configuration file) basic parameters, for any of the four types of input, the available parameters are detailed in the following section.
-
 Two types of normalisations are possible:
 
-- The the isotopologue absolute values (or the metabolite total abundances alone if specified) can be normalized by the amount of material.
+- The isotopologue absolute values (or the metabolite total abundances alone if specified) can be normalized by the amount of material.
 - The metabolite total abundances can be normalized by an internal standard.
 
 The combination is also possible, e.g. normalise the data by the amount of material and also by the internal standard.
 
-## Details of the advanced parameters 
+## Details of the advanced parameters
+ 
+In addition to the `-lm` (labeled metabolomics file), `tf` (type of file),  and `-cf` (configuration file) basic parameters, for any of the four types of input, the available parameters are detailed below:
 
 - `--amountMaterial_path`: _str_. Absolute path to the file having the amount of material by sample, for the normalization. This file must be a tab delimited file with exactly 2 columns with a header: the first column contains the original names of the samples, and the second column the numbers (tissue weight, number of cells, volume, etc). 
 
@@ -26,7 +26,7 @@ The combination is also possible, e.g. normalise the data by the amount of mater
 
   Default: `True`
 
--  `--use_internal_standard`: _str_.  Name of the Internal Standard (a measurement reference compound), which makes part of the input quantifications given through the `-lm` parameter. The name must be valid: the compound must exist in the data, without spaces '` `' within the string. One example of such a name is *Myristic_acid_d27*. By providing a valid name, the division: _total\_abundances/internal\_standard_, is automatically computed. By default is not performed. Default: `None`.
+-  `--use_internal_standard`: _str_. The name of the Internal Standard, which is a compound or metabolite that has been stated as a reference signal. The name must be valid: i) the compound must exist in the input data that has been given by the user through the `-lm` parameter, and ii) without spaces '` `' within the string. One example of such a name is _Myristic_acid_d27_. By providing a valid name, the division: _total\_abundances/internal\_standard_, is automatically computed for each metabolite across all samples, exclusively on the total abundances. By default is not performed. Default: `None`.
 
 - `--remove_these_metabolites`: _str_. Absolute path to the tab delimited file with columns: `compartment`, `metabolite`. This file lists the metabolites to be completely excluded, compartment specific. Defining such exclusion list requires deep knowledge of the data by the user (measurements coherence/quality, etc). Default: `None`.
 
