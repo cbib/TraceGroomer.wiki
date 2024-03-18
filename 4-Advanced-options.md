@@ -4,41 +4,40 @@ In addition to the `-lm` (labeled metabolomics file), `tf` (type of file),  and 
 
 Two types of normalisations are possible:
 
-- The total abundances, or the isotopologue absolute values, can be normalized by the amount of material.
+- The the isotopologue absolute values (or the metabolite total abundances alone if specified) can be normalized by the amount of material.
 - The metabolite total abundances can be normalized by an internal standard.
 
 The combination is also possible, e.g. normalise the data by the amount of material and also by the internal standard.
 
 ## Details of the advanced parameters 
 
-- `--amountMaterial_path`: _str_. Absolute path to the file having the amount of material by sample, for the normalization. This file must be a tab delimited file with exactly 2 columns with a header: the first column contains the original names of the samples, and the second column the numbers (tissue weight, number of cells, volume, etc). Default: `None`.
+- `--amountMaterial_path`: _str_. Absolute path to the file having the amount of material by sample, for the normalization. This file must be a tab delimited file with exactly 2 columns with a header: the first column contains the original names of the samples, and the second column the numbers (tissue weight, number of cells, volume, etc). 
 
-- `--alternative_div_amount--alternative_div_amount_material:  When dividing values by the amount of material, also multiplies by 'mean(amountMaterial)' to stay in abundance units. --no-alternative_div_amount_material
- 
-.  (default: True)
+  When providing this file, the division of the absolute values by the amount of material is performed automatically, across all isotopologues (or metabolites) for each sample. Default: `None`.
 
-  --div_isotopologues_by_amount_material, --no-div_isotopologues_by_amount_material
-                        Apply normalization by the amount of material, at the level of isotopologue absolute values. After this, re-computes all derived metrics. If False, only total abundances are normalized. (default:
-                        True)
+- `--alternative_div_amount--alternative_div_amount_material`: _bool_. In the normalisation by the amount of material, the division of data values by these amounts is followed by the multiplication of the resulting quotient by the averaged amounts. This guarantees to stay in abundance units, it is: 
+    - _v_ unit/microgram * _u_ microgram = _vu_ unit . 
 
--  `--use_internal_standard`: _str_.  Internal Standard for performing the division: total_abundances/internal_standard, example: --use_internal_standard Myristic_acid_d27. By default is not performed. (default: None)
+  This procedure is performed by default. To disable this the user can change it to False using `--no-alternative_div_amount_material`. Default: `True`
 
-  --remove_these_metabolites REMOVE_THESE_METABOLITES
-                        Absolute path to the file with columns: compartment, metabolite; listing the metabolites to be completely excluded (you know what you are doing) (default: None)
+- `--div_isotopologues_by_amount_material`: _bool_. Apply normalization by the amount of material at the level of isotopologue absolute values. Immediatly after this, and before any other computation, tracegroomer re-computes all derived (thus normalized) metrics. 
 
-  --isotopologues_preview, --no-isotopologues_preview
-                        Plot isotopologue values, as given (default: False)
+  To disable this behavior (change to False) use `--no-div_isotopologues_by_amount_material`: instead the isotopologue absolute values, only the total metabolite abundances are subjected to the normalisation.
 
-  --isosprop_min_admitted ISOSPROP_MIN_ADMITTED
+  Default: `True`
+
+-  `--use_internal_standard`: _str_.  Name of the Internal Standard (a measurement reference compound), which makes part of the input quantifications given through the `-lm` parameter. The name must be valid: the compound must exist in the data, without spaces '` `' within the string. One example of such a name is *Myristic_acid_d27*. By providing a valid name, the division: _total\_abundances/internal\_standard_, is automatically computed. By default is not performed. Default: `None`.
+
+- `--remove_these_metabolites`: _str_. Absolute path to the tab delimited file with columns: `compartment`, `metabolite`. This file lists the metabolites to be completely excluded, compartment specific. Defining such exclusion list requires deep knowledge of the data by the user (measurements coherence/quality, etc). Default: `None`.
+
+- `--isotopologues_preview`, 
+                        Plot isotopologue values, as given in input (default: False)  --no-isotopologues_preview
+
+- `--isosprop_min_admitted` _float_
                         Metabolites whose isotopologues are less or equal to this cutoff, are removed. (default: -0.5)
 
-  --isosprop_stomp_values, --no-isosprop_stomp_values
-                        Stomps isotopologues' proportions to max 1.0 and min 0.0 (default: True)
-
-  --meanenrich_or_fracfontrib_stomp_values, --no-meanenrich_or_fracfontrib_stomp_values
-                        Stomps fractional contributions (synonym: mean enrichment) to max 1.0 and min 0.0 (default: True)
-
-
+- `--fractions_stomp_values`: _bool_. Stomps fractional contributions (synonym: mean enrichment), and isotopologue proportions, 
+                       to max 1.0 and min 0.0")  
 
 ----
  
@@ -60,7 +59,7 @@ If you dispose of absolute values (not only proporitons) of isotopologues, it is
 
 _Note_: Exclusively in the case of the VIB type of input, additional parameters are available. This is due to the fact that VIB data provides total abundances data obtained across the samples and also the _blanks_ or _mocks_:
 
-- `--subtract_blankavg`: from samples' abundances, subtracts the average of the _blanks_ for all metabolites across all samples. To disable  this behavior (change to False) use `--no-subtract_blankavg`. Default:`True`
+- `--subtract_blankavg`: from samples' abundances, subtracts the average of the _blanks_ for all metabolites across all samples. Note that the Internal Standards are not subjected to this operation, as recommended by VIB platform. To disable  this behavior (change to False) use `--no-subtract_blankavg`. Default:`True`
 
 - `--under_detection_limit_set_nan`: The Limit Of Detection, LOD, corresponds to the averaged _blanks_ abundance values, multiplied by three times the _blanks_ standard deviation. By default, any value that is strictly inferior to its corresponding LOD, is converted into NaN. For setting to False to disable this behavior, use `--no-under_detection_limit_set_nan`. Default:`True`
                
