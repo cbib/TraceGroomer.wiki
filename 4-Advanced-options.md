@@ -15,29 +15,36 @@ In addition to the `-lm` (labeled metabolomics file), `tf` (type of file),  and 
 
   When providing this file, the division of the absolute values by the amount of material is performed automatically, across all isotopologues (or metabolites) for each sample. Default: `None`.
 
-- `--alternative_div_amount--alternative_div_amount_material`: _bool_. In the normalisation by the amount of material, the division of data values by these amounts is followed by the multiplication of the resulting quotient by the averaged amounts. This guarantees to stay in abundance units, it is: 
+    If this parameter is left as None (simply not used), the normalisation by the amount of material is not performed. Default: `None`.
+
+- `--alternative_div_amount_material`: _bool_. In the normalisation by the amount of material, the division of data values by these amounts is followed by the multiplication of the resulting quotient by the averaged amounts. This guarantees to stay in abundance units, it is: 
     - _v_ unit/microgram * _u_ microgram = _vu_ unit . 
 
   This procedure is performed by default. To disable this the user can change it to False using `--no-alternative_div_amount_material`. Default: `True`
 
-- `--div_isotopologues_by_amount_material`: _bool_. Apply normalization by the amount of material at the level of isotopologue absolute values. Immediatly after this, and before any other computation, tracegroomer re-computes all derived (thus normalized) metrics. 
+- `--div_isotopologues_by_amount_material`: _bool_. Apply normalization by the amount of material at the level of isotopologue absolute values. Immediately after this, and before any other computation, tracegroomer re-computes all derived (thus normalized) metrics. 
 
-  To disable this behavior (change to False) use `--no-div_isotopologues_by_amount_material`: instead the isotopologue absolute values, only the total metabolite abundances are subjected to the normalisation.
+  To disable the default behavior (change to False) use `--no-div_isotopologues_by_amount_material`: instead the isotopologue absolute values, only the total metabolite abundances are subjected to the normalisation. 
 
   Default: `True`
 
--  `--use_internal_standard`: _str_. The name of the Internal Standard, which is a compound or metabolite that has been stated as a reference signal. The name must be valid: i) the compound must exist in the input data that has been given by the user through the `-lm` parameter, and ii) without spaces '` `' within the string. One example of such a name is _Myristic_acid_d27_. By providing a valid name, the division: _total\_abundances/internal\_standard_, is automatically computed for each metabolite across all samples, exclusively on the total abundances. By default is not performed. Default: `None`.
+-  `--use_internal_standard`: _str_. The name of the Internal Standard, which is a compound or metabolite that has been stated as reference signal. By using this parameter, the normalization by the internal standard is automatically performed. To note, this operation is exclusively applied to the total metabolite abundances.
+
+  The internal standard name must be a valid string: i) the compound must exist in the input data (data that has been given by the user through the `-lm` parameter), and ii) without spaces '` `' within. One example of such a name is _Myristic_acid_d27_. By providing a valid name, the division: _total\_abundances/internal\_standard_, is automatically computed for each metabolite across all samples. 
+
+  If this parameter is left as None (simply not used), the normalisation by the internal standard is not performed. Default: `None`.
 
 - `--remove_these_metabolites`: _str_. Absolute path to the tab delimited file with columns: `compartment`, `metabolite`. This file lists the metabolites to be completely excluded, compartment specific. Defining such exclusion list requires deep knowledge of the data by the user (measurements coherence/quality, etc). Default: `None`.
 
-- `--isotopologues_preview`, 
-                        Plot isotopologue values, as given in input (default: False)  --no-isotopologues_preview
+- `--isotopologues_preview`: _str_. Generate simple plots that give a general overview of the isotopologue proportions given by the user.  Performs a scatter plot of the individual isotopologue proportions for all metabolites, as well as a plot of the sums of isotopologue proportions (the sum must be equal to 1 for each metabolite and sample). 
 
-- `--isosprop_min_admitted` _float_
-                        Metabolites whose isotopologues are less or equal to this cutoff, are removed. (default: -0.5)
+  Default: `False` (i.e. `--no-isotopologues_preview`)
+
+- `--isosprop_min_admitted` _float_. Metabolites whose isotopologue proportions are less or equal to this cutoff, are removed. Default: `-0.5`
 
 - `--fractions_stomp_values`: _bool_. Stomps fractional contributions (synonym: mean enrichment), and isotopologue proportions, 
-                       to max 1.0 and min 0.0")  
+                       to max 1.0 and min 0.0.  
+
 
 ----
  
