@@ -44,6 +44,7 @@ The files must be available in tab delimited format. The names of the files are 
 | Peak1 | 0.54406  | 0.5299   | 0.6076   | 0.9352   |
 | Peak2 | 0.2715   | 0.3129   | 0.3139   | 0.0507   |
 | Peak3 | 0.1844   | 0.1571   | 0.0784   | 0.0142   |
+| .. | ..   | ..   | ..   | ..   |
 
 In the command line, the **absolute path** to this file must be provided through the `-lm` parameter.  Example of a "dataMatrix" file:
 
@@ -55,10 +56,11 @@ In the command line, the **absolute path** to this file must be provided through
 | Peak1 | Acetyl_CoA  | 0   |
 | Peak2 | Acetyl_CoA   | 1   |
 | Peak3 | Acetyl_CoA   | 2   | 
+| .. | ..   | ..   |
 
 In the command line, the **name** of the "variableMetadata", and its **columns**, must be specified in the [[configuration file|2-Input-files#the-configuration-file-for-the-command-line-version-only]]. 
 
-_Note_: the samples metadata is not mentionned in this subsection because TraceGroomer requires it for all the supported input formats, and not only for the "rule" format. 
+_Note_: the samples metadata is not mentioned in this subsection because TraceGroomer requires it for all the supported input formats, and not only for the "rule" format. See  [[2 Input files > the metadata file|2-Input-files#the-metadata-file]] for a complete explanation of the metadata describing the samples.
 
 ## Custom or _generic_ xlsx file
 
