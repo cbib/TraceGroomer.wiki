@@ -6,7 +6,7 @@
 
  The user will find [[ here | 1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]] how to get **examples of the compulsory files**, these are downloadable from Zenodo.
 
-- the measurements file (tsv, or xlsx): 
+#### The measurements file (tsv, or xlsx): 
   <details>
   <summary>
   Description
@@ -15,7 +15,7 @@
     See the section [[ 3 Supported input formats| 3-supported-input-formats ]].
 </details>
 
-- the **metadata** file, which describes the experimental setup. 
+#### The **metadata** file, which describes the experimental setup. 
 
   <details>
   <summary>
@@ -67,7 +67,7 @@
 
 
 
-- the configuration file (for the command line version only)
+#### the configuration file (for the command line version only)
 
   <details>
   <summary>
@@ -119,8 +119,7 @@
    * the amount of material by sample (tab delimited csv file)
    * a file with metabolites to exclude (tab delimited csv file)
 
-The facultative files are used through the command line, which is explained
-in [[ Advanced options|3-Supported-types-and-Advanced-options#advanced-options ]]
+The facultative files examples are also found in the Zenodo material.
 
 
 
