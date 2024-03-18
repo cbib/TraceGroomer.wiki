@@ -17,7 +17,7 @@
 
 </details>
 
-#### The **metadata** file, which describes the experimental setup. 
+#### The **metadata** file 
 
   <details>
   <summary>
