@@ -16,5 +16,5 @@ Please visit the following sections:
 
 [[ 4 Advanced options | 4-advanced-options ]]
 
-[[ 4 Getting Help| 4-getting-help ]]
+[[ 5 Getting Help| 5-getting-help ]]
 
