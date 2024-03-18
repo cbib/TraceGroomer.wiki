@@ -108,8 +108,8 @@ In this case, the `--div_isotopologues_by_amount_material` is unchanged as in th
 ```
  python -m tracegroomer -lm ~/examples_TraceGroomer/data/example-vib_data/TRACER_metabo_4.xlsx -tf VIBMEC_xlsx -cf ~/examples_TraceGroomer/groom_files/example-vib/config-4-groom.yml \
 --amountMaterial_path ~/examples_TraceGroomer/groom_files/example-vib/nbcells-or-amountOfMaterial.csv \
---no-alternative_div_amount_material \
---no-div_isotopologues_by_amount_material
+--no-div_isotopologues_by_amount_material \
+--no-alternative_div_amount_material
 ```
 
 
