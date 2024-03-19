@@ -103,19 +103,21 @@ This means that TraceGroomer will apply, at the level of isotopologues' absolute
 In this case, the `--div_isotopologues_by_amount_material` is unchanged as in the example above (True), so isotopologues absolute values are normalised. The difference is that `--no-alternative_div_amount_material` makes the computation to return only the quotients (e.g. will return _unit_).
 
 
-3. Example to apply normalisation only to the total abundances, and return only quotients:
+3. Examples to apply normalisation only to the total abundances, and return only quotients:
 
+On the IsoCor example data:
+```
+python -m tracegroomer -lm ~/examples_TraceGroomer/data/example-isocor_data/TRACER_IsoCor_out_example.tsv -tf IsoCor_out_tsv -cf ~/examples_TraceGroomer/groom_files/example-isocor/config-1-groom.yml \
+ --amountMaterial_path ~/examples_TraceGroomer/groom_files/example-isocor/amount_material_weightorcells.csv \
+ --no-div_isotopologues_by_amount_material
+ --no-alternative_div_amount_material
+```
+
+On the VIB-MEC example data:
 ```
  python -m tracegroomer -lm ~/examples_TraceGroomer/data/example-vib_data/TRACER_metabo_4.xlsx -tf VIBMEC_xlsx -cf ~/examples_TraceGroomer/groom_files/example-vib/config-4-groom.yml \
 --amountMaterial_path ~/examples_TraceGroomer/groom_files/example-vib/nbcells-or-amountOfMaterial.csv \
 --no-div_isotopologues_by_amount_material \
 --no-alternative_div_amount_material
-```
-
-
-
- 
-
-
-               
+```               
  
