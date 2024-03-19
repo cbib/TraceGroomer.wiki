@@ -15,4 +15,4 @@ In particular cases (e.g. VIB-MEC data), the data lacks isotopologues' absolute 
 2. metabolite mean enrichment
 3. metabolite total abundances 
 
-These files are always tab delimited, but their extensions can be changed by using the `-ox` parameter in the command line.
+These files are always tab delimited, but their extensions (`csv` or `tsv` or `txt`) can be changed by using the `-ox` parameter in the command line.
