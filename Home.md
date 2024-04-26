@@ -25,4 +25,6 @@ Please visit the following sections:
 
 #### News for Galaxy users: 
 TraceGroomer is in Galaxy!
- Please visit [TraceGroomer Galaxy](https://usegalaxy.eu/root?tool_id=tracegroomer). There you will find the instructions for using the tool in the Galaxy interface, and the zenodo link of downloadable data examples.
+ Please visit our user-friendly interface in [Galaxy Europe TraceGroomer](https://usegalaxy.eu/root?tool_id=tracegroomer). There you will find the instructions for using the tool in the Galaxy interface, and the zenodo link of downloadable data examples.
+
+_New_: Tracegroomer is now also available in Workflow4Metabolomics (W4M) at https://workflow4metabolomics.usegalaxy.fr/, accessible by typing `tracegroomer` in the search bar. All the instructions are the same for both Europe and W4M instances of Galaxy.
