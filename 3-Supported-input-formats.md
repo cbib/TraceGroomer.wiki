@@ -62,6 +62,8 @@ In the command line, the **name** of the "variableMetadata", and its **columns**
 
 _Note_: the samples metadata is not mentioned in this subsection because TraceGroomer requires it for all the supported input formats, and not only for the "rule" format. See  [[2 Input files > the metadata file|2-Input-files#the-metadata-file]] for a complete explanation of the metadata describing the samples.
 
+We provide an example which is downloadable from Zenodo (see [[ here|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]]).
+
 ## Custom or _generic_ xlsx file
 
 We have created this option for those formats that do not correspond to the two scenarios above, so your data is expected to be in the form of a .xlsx file with sheets similar as in the provided in _example-sheet_ present in the downloadable examples:
@@ -78,6 +80,7 @@ _Notes_:
 - the sheets names must be unambiguous.
 - in a file, each sheet must corresponds to one type of quantification. Multiplets of a same type of quantification are not supported. 
 
+We provide an example which is downloadable from Zenodo (see [[ here|1-how-to-use-tracegroomer#running-a-test-with-the-provided-examples ]]).
 
 ## VIB results
 
