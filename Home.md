@@ -8,7 +8,7 @@ This documentation assumes that you have already installed the tool.
 
 Please visit the following sections:
 
-[[ 1 How to use TraceGroomer|1-how-to-use-tracegroomer ]]
+[[ 1 How to use TraceGroomer|1-how-to-use-tracegroomer ]] (command line version)
 
 [[ 2 Input files | 2-input-files]]
 
@@ -20,3 +20,9 @@ Please visit the following sections:
 
 [[ 6 Getting Help| 6-getting-help ]]
 
+
+--------------------
+
+#### News for Galaxy users: 
+TraceGroomer is in Galaxy!
+ Please visit [TraceGroomer Galaxy](https://usegalaxy.eu/root?tool_id=tracegroomer)
