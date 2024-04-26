@@ -25,4 +25,4 @@ Please visit the following sections:
 
 #### News for Galaxy users: 
 TraceGroomer is in Galaxy!
- Please visit [TraceGroomer Galaxy](https://usegalaxy.eu/root?tool_id=tracegroomer). There you will find the zenodo link of data examples and the instructions for using the tool in the Galaxy interface.
+ Please visit [TraceGroomer Galaxy](https://usegalaxy.eu/root?tool_id=tracegroomer). There you will find the instructions for using the tool in the Galaxy interface, and the zenodo link of downloadable data examples.
