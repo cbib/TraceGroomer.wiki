@@ -6,6 +6,12 @@ For requirements and install, please go to the [README](https://github.com/cbib/
 
 This documentation assumes that you have already installed the tool.
 
+> [!IMPORTANT]
+> When using TraceGroomer, please cite:
+> 
+> Galvis J, Guyon J, Dartigues B, Hecht H, Grüning B, Specque F,  Soueidan H, Karkar S,  Daubon T, Nikolski M. DIMet: An open-source tool for Differential analysis of targeted Isotope-labeled Metabolomics data. _Bioinformatics_ 2024; btae282. [https://doi.org/10.1093/bioinformatics/btae282](https://doi.org/10.1093/bioinformatics/btae282)
+
+
 Please visit the following sections:
 
 [[ 1 How to use TraceGroomer|1-how-to-use-tracegroomer ]] (command line version)
