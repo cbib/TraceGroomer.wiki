@@ -114,7 +114,7 @@ python -m tracegroomer \
 ```
 python3 -m tracegroomer \
   -lm ~/examples_TraceGroomer/data/example-sheet_data/TRACER_generic_sheet.xlsx \
-  -tf generic_xlsx 
+  -tf generic_xlsx \
   -cf ~/examples_TraceGroomer/groom_files/example-sheet/config-3-groom.yml
 ```
 
@@ -123,7 +123,7 @@ python3 -m tracegroomer \
 ```
 python3 -m tracegroomer \
   -lm ~/examples_TraceGroomer/data/example-vib_data/TRACER_metabo_4.xlsx \
-  -tf VIBMEC_xlsx 
+  -tf VIBMEC_xlsx \
   -cf ~/examples_TraceGroomer/groom_files/example-vib/config-4-groom.yml
 ```
 
