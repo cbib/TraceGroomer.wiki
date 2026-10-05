@@ -35,8 +35,8 @@ The correspondences between examples of such output names, and DIMet measures ty
 | Names examples (sheets & TraceGroomer output) |  DIMet measurement type |
 | ----- | ------- |
 |CorrectedIsotopologues, IsotopologueProps | isotopologue_proportions |
-| IsotopologueAbsolute | isotopologues  |
+| IsotopologueAbsolute, IsotopologueAbundances | isotopologues  |
 | FracContribution_C, MeanEnrich | mean_enrichment |
-| rawAbundances, Abundances | abundances |
+| rawAbundances, MetaboliteAbundances | abundances |
 
 * Reminder: The `VIBMEC_xlsx` input type that we have received so far contains _CorrectedIsotopologues_ as proportions. As this can be misleading, please inspect your data to be sure of the type of measurement that you are receiving.
