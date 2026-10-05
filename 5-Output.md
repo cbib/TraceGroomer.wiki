@@ -38,4 +38,4 @@ Both, platforms and users, have provided us rich examples of files naming, so we
 
 (*) Please always inspect your file content, to be sure of the type of measurement.
 
-(**) The `VIBMEC_xlsx` input type that we have received so far contains _CorrectedIsotopologues_ as proportions. As this can be misleading, please inspect your data to be sure of the type of measurement that you are receiving.
+(**) The `VIBMEC_xlsx` input type that we have received so far contains _CorrectedIsotopologues_ as proportions. As this can be misleading, please inspect your data to be sure of the type of measurement, per sheet, that you are receiving.
